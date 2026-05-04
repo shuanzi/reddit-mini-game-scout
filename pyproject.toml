@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reddit-mini-game-scout"
+version = "0.1.0"
+description = "Reddit official Data API scout for hot mini-game candidates suitable for WeChat Mini Games, with Feishu report publishing."
+requires-python = ">=3.11"
+authors = [{ name = "Internal" }]
+dependencies = [
+  "requests>=2.31.0",
+  "PyYAML>=6.0.1",
+  "python-dotenv>=1.0.1"
+]
+
+[project.scripts]
+reddit-mini-game-scout = "scout.main:main"
+reddit-mini-game-scout-state = "scout.state_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scout*"]

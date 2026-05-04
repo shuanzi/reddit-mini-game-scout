@@ -1,0 +1,147 @@
+run:
+  timezone: Asia/Singapore
+  reports_dir: ./reports
+  log_level: INFO
+  min_final_score_to_report: 65
+  min_final_score_for_a_class: 80
+  hourly_window_hours: 24
+  daily_window_hours: 168
+  max_posts_per_subreddit: 50
+  max_search_results_per_query: 25
+  max_comment_threads: 20
+  comment_limit: 20
+  comment_depth: 2
+  hourly_notify_only_when_candidates: true
+  suppress_duplicate_report_hours: 36
+  resurface_score_delta: 12
+  max_report_candidates: 12
+  request_timeout_seconds: 20
+  max_retry_sleep_seconds: 90
+
+reddit:
+  # Must be unique and truthful. Example required by Reddit:
+  # <platform>:<app ID>:<version string> (by /u/<reddit username>)
+  user_agent: "linux:com.yourcompany.reddit-mini-game-scout:v0.1.0 (by /u/your_reddit_username)"
+  client_id_env: REDDIT_CLIENT_ID
+  client_secret_env: REDDIT_CLIENT_SECRET
+  refresh_token_env: REDDIT_REFRESH_TOKEN
+  subreddits:
+    - playmygame
+    - indiegames
+    - WebGames
+    - incremental_games
+    - gamedev
+    - IndieDev
+    - iosgaming
+    - AndroidGaming
+  queries:
+    - '"browser game"'
+    - '"web game"'
+    - '"playable online"'
+    - '"no download"'
+    - '"mobile support"'
+    - '"free to play"'
+    - '"demo out"'
+    - '"itch.io"'
+    - '"HTML5 game"'
+    - '"incremental game"'
+    - '"idle game"'
+    - '"tower defense"'
+    - '"puzzle game"'
+    - '"roguelite"'
+    - '"survivor-like"'
+    - '"typing game"'
+  exclude_keywords:
+    - "PC only"
+    - "Steam wishlist only"
+    - "Steam only"
+    - "trailer only"
+    - "asset pack"
+    - "crypto"
+    - "NFT"
+    - "gambling"
+    - "NSFW"
+    - "AAA"
+  game_signal_keywords:
+    - game
+    - demo
+    - playable
+    - browser
+    - mobile
+    - web
+    - itch.io
+    - html5
+    - unity webgl
+    - puzzle
+    - idle
+    - incremental
+    - roguelite
+    - tower defense
+    - arcade
+    - minigame
+    - mini game
+
+scoring:
+  portability_positive:
+    browser_web:
+      weight: 20
+      terms: ["browser", "web game", "html5", "playable online", "no download", "itch.io", "unity webgl"]
+    mobile_touch:
+      weight: 15
+      terms: ["mobile", "touch", "portrait", "android", "ios", "phone", "tablet"]
+    light_2d_short_loop:
+      weight: 15
+      terms: ["2d", "pixel", "puzzle", "idle", "incremental", "tower defense", "hidden object", "typing", "word", "match", "arcade", "casual"]
+    short_session:
+      weight: 10
+      terms: ["quick", "short", "5 minutes", "one minute", "daily", "round", "run"]
+    simple_resources:
+      weight: 10
+      terms: ["minimal", "simple", "text-based", "text based", "low poly", "small", "prototype"]
+  portability_negative:
+    pc_or_client_only:
+      weight: 30
+      terms: ["pc only", "steam only", "wishlist", "download required", "windows only", "desktop only"]
+    heavy_3d:
+      weight: 25
+      terms: ["aaa", "realistic 3d", "ue5", "unreal engine 5", "ray tracing", "cinematic"]
+    real_time_multiplayer:
+      weight: 18
+      terms: ["mmo", "massively multiplayer", "real-time multiplayer", "realtime multiplayer", "pvp shooter", "battle royale"]
+    compliance_risk:
+      weight: 30
+      terms: ["nsfw", "adult", "gore", "gambling", "casino", "crypto", "nft", "lootbox"]
+    ip_risk:
+      weight: 20
+      terms: ["pokemon", "mario", "minecraft clone", "wordle clone", "tetris clone", "disney", "marvel"]
+  novelty_positive_terms:
+    - "new mechanic"
+    - "prototype"
+    - "experiment"
+    - "feedback"
+    - "demo"
+    - "jam"
+    - "made a"
+    - "i made"
+    - "launched"
+    - "early access"
+
+feishu:
+  base_url: "https://open.feishu.cn"
+  app_id_env: FEISHU_APP_ID
+  app_secret_env: FEISHU_APP_SECRET
+  webhook_url_env: FEISHU_GROUP_WEBHOOK
+  webhook_secret_env: FEISHU_GROUP_WEBHOOK_SECRET
+  folder_token: ""
+  tenant_domain: "yourcompany.feishu.cn"
+  doc_url_template: "https://{tenant_domain}/docx/{document_id}"
+  create_new_doc_each_run: true
+  root_block_id_strategy: document_id
+  webhook_required: true
+
+state:
+  mode: sqlite
+  path: ./state.sqlite
+  ttl_days: 14
+  runs_ttl_days: 30
+  store_raw_reddit_content: false

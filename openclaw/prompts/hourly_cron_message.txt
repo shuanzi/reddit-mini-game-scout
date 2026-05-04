@@ -1,0 +1,10 @@
+Use exec to run the Reddit Mini Game Scout hourly job:
+
+cd "$HOME/reddit-mini-game-scout" && ./run.sh hourly
+
+Constraints:
+- Use only the local Python worker, Reddit official Data API, and Feishu OpenAPI.
+- Do not browse Reddit pages, scrape public .json endpoints, use browser automation, rotate proxies, post, vote, comment, or DM.
+- The worker writes the Feishu document and sends the Feishu group webhook itself.
+- If the script exits 0, reply exactly: NO_REPLY
+- If it fails, summarize the shell error briefly and include the command that failed.

@@ -1,0 +1,44 @@
+[
+  {
+    "fullname": "t3_sample001",
+    "id": "sample001",
+    "subreddit": "playmygame",
+    "title": "I made Plaxzy, 6 small browser games you can play instantly with no download",
+    "selftext": "Looking for feedback. Mobile support is basic but touch works. Each round is under 3 minutes.",
+    "url": "https://example.com/plaxzy",
+    "permalink": "/r/playmygame/comments/sample001/plaxzy_browser_games/",
+    "created_utc_offset_hours": -5,
+    "score": 88,
+    "num_comments": 34,
+    "domain": "example.com",
+    "comments": ["Works on my phone, quick rounds are fun.", "The puzzle one could be a good daily mini game."]
+  },
+  {
+    "fullname": "t3_sample002",
+    "id": "sample002",
+    "subreddit": "indiegames",
+    "title": "Grandpa Needs Fish - an incremental fishing demo out now",
+    "selftext": "A text and 2D incremental game about catching fish. Browser demo on itch.io.",
+    "url": "https://example.itch.io/grandpa-needs-fish",
+    "permalink": "/r/indiegames/comments/sample002/grandpa_needs_fish/",
+    "created_utc_offset_hours": -20,
+    "score": 42,
+    "num_comments": 18,
+    "domain": "itch.io",
+    "comments": ["Idle loop feels good.", "Would play a mobile version."]
+  },
+  {
+    "fullname": "t3_sample003",
+    "id": "sample003",
+    "subreddit": "gamedev",
+    "title": "UE5 cinematic trailer for my realistic PC-only multiplayer shooter",
+    "selftext": "Steam wishlist only for now, Windows desktop only.",
+    "url": "https://youtube.com/watch?v=sample",
+    "permalink": "/r/gamedev/comments/sample003/ue5_trailer/",
+    "created_utc_offset_hours": -3,
+    "score": 300,
+    "num_comments": 80,
+    "domain": "youtube.com",
+    "comments": ["Looks great but needs a gaming PC."]
+  }
+]
